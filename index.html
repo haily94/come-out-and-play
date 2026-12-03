@@ -1061,7 +1061,7 @@ body.gc-open #cv { filter: blur(9px) saturate(.9); transform: scale(1.04); } /* 
 #online svg.ic, #mineBtn svg.ic, #coinBtn svg.cn { width: 22px !important; height: 22px !important; margin: -2px 0; }
 /* 캡슐 시트·분식 메뉴: 딤 없이 흰 카드, 뒤에 겹치는 이름표·상태 줄·하단바만 숨김 */
 .sheet .card, #bunsikMenu.card { background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .88)); box-shadow: 0 12px 40px rgba(34, 34, 34, .22); }
-body:has(#bunsikMenu:not([hidden])) #labels, body:has(#licPop:not([hidden])) #labels, body:has(.sheet:not([hidden])) #dock { visibility: hidden; }
+body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hidden; }
 /* 글꼴·오픈소스 팝업 */
 #licPop { background: radial-gradient(ellipse at 50% 44%, rgba(34, 34, 34, .46), rgba(34, 34, 34, .84)); z-index: 70; }
 #licPop .lic-card { max-height: calc(100% - 48px); display: flex; flex-direction: column; gap: 16px; }
@@ -3540,6 +3540,8 @@ $('mineTool').addEventListener('click', openMine);
   btn.addEventListener('click', e => { e.stopPropagation(); set(menu.hidden); });
   $('menuShop').addEventListener('click', () => { set(false); enterShop(); });
   $('menuBag').addEventListener('click', () => { set(false); openBag(); });
+  [['bunsikMenu', 'pop-bm'], ['licPop', 'pop-lic']].forEach(([id, c]) => { const el = $(id); const f = () => document.body.classList.toggle(c, !el.hidden); new MutationObserver(f).observe(el, { attributes: true, attributeFilter: ['hidden'] }); f(); });
+  { const shs = [...document.querySelectorAll('.sheet')]; const f = () => document.body.classList.toggle('pop-sheet', shs.some(e => !e.hidden)); shs.forEach(e => new MutationObserver(f).observe(e, { attributes: true, attributeFilter: ['hidden'] })); f(); }
   $('menuLic').addEventListener('click', () => { set(false); $('licPop').hidden = false; });
   $('licX').addEventListener('click', () => { $('licPop').hidden = true; });
   $('licPop').addEventListener('click', e => { if (e.target.id === 'licPop') $('licPop').hidden = true; });
@@ -4983,10 +4985,12 @@ renderer.setAnimationLoop(loopFn = now => {
   try {
     if (GC_PAUSE) { last = now; return; } // 뽑기 화면이 떠 있는 동안 3D는 쉬어 감 (폰 발열·버벅임 방지)
     if (now - last < 15.5) return; // 120Hz 화면(맥·아이패드 등)에서도 1초에 60번까지만 그림 → 발열·팬 소리 줄임
-    let dt = Math.min(.05, (now - last) / 1000); last = now; if (!(dt >= 0)) dt = 0;
+    // 프레임이 느려도(폰 20fps 이하) 걷는 속도가 그대로 유지되게: 최대 0.1초까지 반영, 움직임은 0.05초씩 나눠 계산
+    let dt = Math.min(.1, (now - last) / 1000); last = now; if (!(dt >= 0)) dt = 0;
+    const SUB = dt > .05 ? 2 : 1, sdt = dt / SUB;
     S.time += dt; if (!document.hidden) perfTick(dt);
     if (S.yawTo != null) { let d = ((S.yawTo - S.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; S.yaw += d * Math.min(1, dt * 3); if (Math.abs(d) < .01) S.yawTo = null; } // 화면 부드럽게 돌리기
-    people.forEach(p => { if (p.kind === 'npc') npcThink(p, dt); if (p.digT > 0) p.digT -= dt; stepPerson(p, dt); });
+    people.forEach(p => { if (p.kind === 'npc') npcThink(p, dt); if (p.digT > 0) p.digT -= dt; for (let k = 0; k < SUB; k++) stepPerson(p, sdt); });
     swings.forEach(s => s.p.rotation.x = REDUCED ? 0 : Math.sin(S.time * 1.8 + s.ph) * .38);
     seesaws.forEach(s => s.b.rotation.z = REDUCED ? 0 : Math.sin(S.time * 1.3 + s.ph) * .2);
     TOUCH_GLOW_M.opacity = 0; updateTouchGlow(dt);
@@ -4995,7 +4999,7 @@ renderer.setAnimationLoop(loopFn = now => {
     flags.forEach(f => f.f.rotation.y = REDUCED ? 0 : Math.sin(S.time * 2 + f.ph) * .25);
     if (clockHands) { const d = new Date(), mi = d.getMinutes() + d.getSeconds() / 60, hr = (d.getHours() % 12) + mi / 60; clockHands.m.rotation.z = -mi / 60 * Math.PI * 2; clockHands.h.rotation.z = -hr / 12 * Math.PI * 2; }
     clouds.forEach(c => { c.g.position.x += c.v * dt; if (c.g.position.x > 60) c.g.position.x = -60; });
-    stepBall(dt); updateCharge(dt);
+    for (let k = 0; k < SUB; k++) stepBall(sdt); updateCharge(dt);
     FLOWERS.forEach(f => { f.b = damp(f.b, f.tb, 1.6, dt); f.g.scale.setScalar(f.s0 * (.82 + .4 * f.b)); f.g.rotation.z = REDUCED ? 0 : Math.sin(S.time * 1.6 + f.ph) * .07; });
     capMarkers.forEach(m => {
       const u = m.g.userData; if (u.mark?.userData.spin) u.mark.userData.spin.rotation.z += dt * (REDUCED ? 0 : 3);
