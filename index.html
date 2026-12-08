@@ -1125,7 +1125,7 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 #tut .t-arr svg { width: 16px; height: 16px; fill: none; stroke: #222; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #tut .t-arr.nx { right: 0; } #tut .t-arr.pv { left: 0; }
 #tut .t-hand { position: absolute; right: 2px; top: -6px; width: 52px; height: 52px; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .3)); animation: dgTap 1s ease-in-out infinite; }
-#tut .t-go { width: 100%; height: 48px; border: 0; border-radius: 999px; background: #222; color: #fff; font: 600 16px/1 var(--font-ui); white-space: nowrap; cursor: pointer; margin-top: 12px; }
+#tut .t-go { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 600 16px/1 var(--font-ui); white-space: nowrap; cursor: pointer; margin: 12px 0 20px; } /* 접힌 귀퉁이와 안 겹치게 */
 body.tut-on #hint, body.tut-on #coinTip { display: none; }
 </style>
 
@@ -3686,8 +3686,8 @@ const TUT = [
   ['tut-3.jpg', '골목상점', '학교 앞에 있는 상점들에서 분식집 가서 간식도 먹고, 뽑기도 하고, 빙수랑 달고나도 만들어 봐~'],
   ['tut-4.jpg', '캡슐 묻기', '학교 뒷동산에 가서 추억으로 남기고 싶은 오늘을 캡슐에 담아 묻어둬~'],
 ];
-const TUT_ON = false; // 노트 스타일 정해지면 켬
-let TUT_HINT = 'arrow'; // 'arrow' | 'hand'
+const TUT_ON = true;
+let TUT_HINT = 'hand'; // 'arrow' | 'hand'
 const tut = { on: false, i: 0, after: null };
 function tutNeeded() { if (!TUT_ON) return false; try { return !localStorage.getItem('yn-tut2'); } catch { return false; } }
 function tutStart(after) {
@@ -3703,7 +3703,7 @@ const TUT_ARR = { nx: '<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>',
 function tutRender() {
   const [src, t, d] = TUT[tut.i], last = tut.i === TUT.length - 1, hand = TUT_HINT === 'hand';
   const dots = `<div class="t-dots">${TUT.map((_, k) => `<i class="${k === tut.i ? 'on' : ''}"></i>`).join('')}</div>`;
-  const ft = last ? `<div class="t-ft">${tut.i ? `<button type="button" class="t-arr pv" data-t="prev" aria-label="이전">${TUT_ARR.pv}</button>` : ''}${dots}</div><button type="button" class="t-go" data-t="go">놀러 가기</button>`
+  const ft = last ? `<div class="t-ft">${dots}</div><button type="button" class="t-go" data-t="go">놀러 가기</button>`
     : `<div class="t-ft">${tut.i && !hand ? `<button type="button" class="t-arr pv" data-t="prev" aria-label="이전">${TUT_ARR.pv}</button>` : ''}${dots}${hand ? (tut.i === 0 ? `<img class="t-hand" src="${gcHand()}" alt="">` : '') : `<span class="t-arr nx" aria-hidden="true">${TUT_ARR.nx}</span>`}</div>`;
   $('tut').innerHTML = `<div class="t-wrap">${last ? '' : '<button type="button" class="t-skip" data-t="skip">건너뛰기</button>'}<div class="t-card" role="dialog" aria-modal="true" aria-label="${t}"><div class="t-img" style="background-image:url(${src})"></div><h2>${t}</h2><p>${d}</p>${ft}</div></div>`;
 }
