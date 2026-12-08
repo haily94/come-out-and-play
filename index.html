@@ -1111,6 +1111,8 @@ details dl { font-size: 12px; }
 .card .jelly.plain, #sheet .jelly.plain, #gacha .card .jelly.plain { background: rgba(255, 255, 255, .9); }
 /* 친구랑 같이 묻기: 짝꿍 카드(티켓 박스와 같은 모양) · 열었을 때 쪽지 옆으로 넘기기 */
 .sheet-sub { margin: -8px 0 0; }
+.pair-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 두 버튼 가로 크기 똑같이 */
+@media (max-width: 340px) { .pair-modes .mode { padding-left: 10px; padding-right: 10px; } }
 .pair-card { gap: 12px; }
 .pair-who { display: flex; align-items: center; gap: 12px; }
 .pair-who img { width: 44px; height: 44px; border-radius: 50%; background: #fff; flex: none; }
@@ -3874,9 +3876,9 @@ function renderSheet() {
       </div>`;
   } else if (s === 0 && !cap.role) {
     card.innerHTML = head('친구랑 <em>같이 묻기</em>') + `
-      <div class="modes">
-        <button type="button" class="mode" data-a="host"><b>암호 만들기</b><span>암호를 만들어 친구한테 알려 줘</span></button>
-        <button type="button" class="mode" data-a="guest"><b>친구 암호 입력하기</b><span>친구가 만든 암호를 입력해</span></button>
+      <div class="modes pair-modes">
+        <button type="button" class="mode" data-a="host"><b>암호 만들기</b><span>내가 암호를 만들고<br>친구한테 알려 줘</span></button>
+        <button type="button" class="mode" data-a="guest"><b>친구 암호 입력하기</b><span>친구가 만든 암호를<br>여기에 입력해</span></button>
       </div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button></div>`;
   } else if (s === 0 && cap.role === 'host' && !cap.pair) {
