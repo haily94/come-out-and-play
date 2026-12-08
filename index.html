@@ -1061,7 +1061,6 @@ body.gc-open #cv { filter: blur(9px) saturate(.9); transform: scale(1.04); } /* 
 /* 상단바 아이콘 3개: 22px, 선 1.25 통일 */
 #online svg.ic, #mineBtn svg.ic, #coinBtn svg.cn { width: 22px !important; height: 22px !important; margin: -2px 0; }
 /* 캡슐 시트·분식 메뉴: 딤 없이 흰 카드, 뒤에 겹치는 이름표·상태 줄·하단바만 숨김 */
-#bunsikMenu.card { background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .88)); box-shadow: 0 12px 40px rgba(34, 34, 34, .22); }
 body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hidden; }
 /* 글꼴·오픈소스 팝업 */
 #licPop { background: radial-gradient(ellipse at 50% 44%, rgba(34, 34, 34, .46), rgba(34, 34, 34, .84)); z-index: 70; }
@@ -1098,8 +1097,7 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 #capCode { letter-spacing: 4px; font-variant-numeric: tabular-nums; }
 #capCode::placeholder { letter-spacing: 0; }
 .em-h { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
-/* 묻은 직후 화면: 티켓 박스가 카드 배경에 묻히지 않게, 안내 문구는 박스 없이 티켓 아래 보조 글씨로, 힌트 손글씨는 작게 */
-.card .ticket { background: #fff; border: 1px solid var(--line); }
+/* 묻은 직후 화면: 안내 문구는 박스 없이 티켓 아래 보조 글씨로, 힌트 손글씨는 작게 */
 .card .notice.sub { margin: -10px 4px 6px; padding: 0; background: none; border: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
 .card .clue b { font-size: 16px; }
 .card .ticket dl { font-size: 12px; }
@@ -4089,7 +4087,7 @@ function startHunt(r) {
     const a = Math.atan2(me.pos.x - r.x, me.pos.z - r.z);
     routeTo(me, { x: r.x + Math.sin(a) * 1.1, z: r.z + Math.cos(a) * 1.1 });
     me.onArrive = () => { me.rot = Math.atan2(-(r.x - me.pos.x), -(r.z - me.pos.z)); ctxKey = ''; };
-    S.moved = true; toast(`캡슐지도 힌트: ${r.clue} · 그쪽으로 가는 중`);
+    S.moved = true;
   };
   if (S.map !== 'hill') { goMap('hill'); setTimeout(go, 1400); } else go();
 }
