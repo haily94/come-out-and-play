@@ -117,6 +117,7 @@ button.pill { cursor: pointer; border: 1px solid var(--glass-line); }
 .muted { color: var(--muted); font-size: 13px; }
 .x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(31, 42, 47, .06); cursor: pointer; font: 500 15px/1 var(--font-ui); }
 .actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.actions > .jelly:only-child { grid-column: 1 / -1; } /* 버튼이 하나뿐이면 꽉 차게 */
 
 /* 혼자 / 친구랑 */
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1097,39 +1098,23 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 #capCode { letter-spacing: 4px; font-variant-numeric: tabular-nums; }
 #capCode::placeholder { letter-spacing: 0; }
 .em-h { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
-/* 첫 방문 튜토리얼: 버튼만 반짝 → 카메라가 놀거리로 슉 → 말풍선 한 줄 */
+/* 첫 방문 튜토리얼 (E안): 박스 없이 아래쪽만 살짝 어둡게 + 흰 글씨. 카메라만 놀거리로 날아감 */
 #tut { position: fixed; inset: 0; z-index: 60; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#tut .t-hole { position: fixed; border-radius: 18px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 8px rgba(106, 85, 212, .22); animation: tutPulse 1.2s ease-in-out infinite; transition: left .35s, top .35s, width .35s, height .35s, opacity .3s; pointer-events: none; }
-@keyframes tutPulse { 50% { box-shadow: 0 0 0 3px var(--accent), 0 0 0 12px rgba(106, 85, 212, .12); } }
+#tut .t-dim { position: fixed; left: 0; right: 0; bottom: 0; height: 360px; background: linear-gradient(rgba(36, 30, 48, 0), rgba(36, 30, 48, .62)); pointer-events: none; transition: bottom .35s, opacity .35s; }
 #tut .t-tag { position: fixed; left: 0; top: 0; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 13px/1 var(--font-ui); white-space: nowrap; box-shadow: 0 4px 12px rgba(106, 85, 212, .4); pointer-events: none; transition: opacity .3s; }
-#tut .t-bub { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); max-width: 420px; margin: 0 auto; padding: 16px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgba(30, 24, 40, .25); word-break: keep-all; transition: opacity .25s, transform .25s; }
-#tut .t-bub.out { opacity: 0; transform: translateY(8px); }
-#tut .t-bub h3 { margin: 0; font: 600 18px/1.4 var(--font-ui); }
-#tut .t-ft { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; min-height: 20px; }
+#tut .t-txt { position: fixed; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); max-width: 440px; margin: 0 auto; color: #fff; word-break: keep-all; text-shadow: 0 1px 8px rgba(0, 0, 0, .25); transition: opacity .3s, transform .3s; }
+#tut .t-txt.out { opacity: 0; transform: translateY(8px); }
+#tut .t-txt h3 { margin: 0; font: 600 20px/1.45 var(--font-ui); }
+#tut .t-ft { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; min-height: 32px; }
 #tut .t-dots { display: flex; gap: 6px; }
-#tut .t-dots i { width: 6px; height: 6px; border-radius: 9px; background: rgba(48, 43, 56, .15); transition: width .25s, background .25s; }
-#tut .t-dots i.on { width: 18px; background: var(--accent); }
+#tut .t-dots i { width: 6px; height: 6px; border-radius: 9px; background: rgba(255, 255, 255, .35); transition: width .25s, background .25s; }
+#tut .t-dots i.on { width: 18px; background: #fff; }
 #tut .t-acts { display: flex; gap: 16px; align-items: center; }
-#tut .t-acts button { border: 0; background: none; padding: 4px 0; font: 500 13px/1 var(--font-ui); color: var(--muted); cursor: pointer; white-space: nowrap; }
-#tut .t-acts button.nx { font-weight: 600; color: var(--accent); }
-#tut .t-go { height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 600 15px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
-body.tut-shot #dock, body.tut-shot .tag:not(.me) { visibility: hidden; }
-body.tut-on #hint, body.tut-on #coinTip { display: none; }
-/* 첫 방문 튜토리얼: 버튼만 반짝 → 카메라가 놀거리로 슉 → 말풍선 한 줄 */
-#tut { position: fixed; inset: 0; z-index: 60; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#tut .t-hole { position: fixed; border-radius: 18px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 8px rgba(106, 85, 212, .22); animation: tutPulse 1.2s ease-in-out infinite; transition: left .35s, top .35s, width .35s, height .35s, opacity .3s; pointer-events: none; }
-#tut .t-tag { position: fixed; left: 0; top: 0; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 13px/1 var(--font-ui); white-space: nowrap; box-shadow: 0 4px 12px rgba(106, 85, 212, .4); pointer-events: none; transition: opacity .3s; }
-#tut .t-bub { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); max-width: 420px; margin: 0 auto; padding: 16px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgba(30, 24, 40, .25); word-break: keep-all; transition: opacity .25s, transform .25s; }
-#tut .t-bub.out { opacity: 0; transform: translateY(8px); }
-#tut .t-bub h3 { margin: 0; font: 600 18px/1.4 var(--font-ui); }
-#tut .t-ft { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; min-height: 20px; }
-#tut .t-dots { display: flex; gap: 6px; }
-#tut .t-dots i { width: 6px; height: 6px; border-radius: 9px; background: rgba(48, 43, 56, .15); transition: width .25s, background .25s; }
-#tut .t-dots i.on { width: 18px; background: var(--accent); }
-#tut .t-acts { display: flex; gap: 16px; align-items: center; }
-#tut .t-acts button { border: 0; background: none; padding: 4px 0; font: 500 13px/1 var(--font-ui); color: var(--muted); cursor: pointer; white-space: nowrap; }
-#tut .t-acts button.nx { font-weight: 600; color: var(--accent); }
-#tut .t-go { height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 600 15px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
+#tut .t-acts .lk { border: 0; background: none; padding: 4px 0; font: 500 13px/1 var(--font-ui); color: rgba(255, 255, 255, .72); cursor: pointer; white-space: nowrap; text-shadow: inherit; }
+#tut .t-acts .lk.nx { font-weight: 600; color: #fff; }
+#tut .t-acts .t-go { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: var(--accent); font: 600 14px/1 var(--font-ui); white-space: nowrap; cursor: pointer; text-shadow: none; }
+body.tut-on #ctx { visibility: hidden; }
+body.tut-on .tool.tut-pick { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px rgba(106, 85, 212, .55); border-radius: 16px; }
 body.tut-shot #dock, body.tut-shot .tag:not(.me) { visibility: hidden; }
 body.tut-on #hint, body.tut-on #coinTip { display: none; }
 </style>
@@ -3705,45 +3690,42 @@ function tutNeeded() { if (!TUT_ON) return false; try { return !localStorage.get
 function tutStart(after) {
   const me = S.me, el = $('tut'); tut.on = true; tut.after = after; tut.i = -1;
   tut.save = { ball: BALL.pos.clone() };
-  el.innerHTML = '<div class="t-hole" style="opacity:0"></div><div class="t-bub out"><h3></h3><div class="t-ft"><div class="t-dots">' + '<i></i>'.repeat(TUT_N) + '</div><div class="t-acts"><button type="button" class="sk">건너뛰기</button><button type="button" class="nx">다음</button></div></div></div>';
+  el.innerHTML = '<div class="t-dim"></div><div class="t-txt out"><h3></h3><div class="t-ft"><div class="t-dots">' + '<i></i>'.repeat(TUT_N) + '</div><div class="t-acts"></div></div></div>';
   el.hidden = false; document.body.classList.add('tut-on');
   el.onclick = e => { if (e.target.closest('.sk')) return tutEnd(); if (e.target.closest('.t-go')) return tutEnd(); tutNext(); };
   tutNext(); tut.raf = requestAnimationFrame(tutTick);
 }
 function tutNext() {
   clearTimeout(tut.timer); tut.i++; const st = TUT[tut.i]; if (!st) return tutEnd();
-  const el = $('tut'), hole = el.querySelector('.t-hole'), bub = el.querySelector('.t-bub');
+  const el = $('tut'), dim = el.querySelector('.t-dim'), txt = el.querySelector('.t-txt');
   tut.tags.forEach(t => t.el.remove()); tut.tags = [];
-  if (st.btn) { // 하단 버튼만 반짝: 원래 시점으로 돌아와서
-    const back = () => { document.body.classList.remove('tut-shot'); tutNpcs(true); if (S.camTo) { S.camTo = null; S.camBack = 1.6; } };
-    if (tut.i) tutSwoosh(back); else back();
-    const r = $(st.btn).getBoundingClientRect(); Object.assign(hole.style, { left: r.left - 4 + 'px', top: r.top - 4 + 'px', width: r.width + 8 + 'px', height: r.height + 8 + 'px', opacity: 1 });
-    if (st.t) { tutBubble(st, bub); const d = $('dock').getBoundingClientRect(); bub.style.bottom = Math.round(innerHeight - d.top + 12) + 'px'; }
-    else { bub.classList.add('out'); tut.timer = setTimeout(tutNext, 1100); } // 글 없이 잠깐 보여주고 바로 다음
+  document.querySelectorAll('.tool.tut-pick').forEach(b => b.classList.remove('tut-pick'));
+  if (st.btn) { // 하단 버튼만 연보라로 콕: 카메라는 캐릭터로 돌아오고, 하단바는 어둡게 안 덮음
+    document.body.classList.remove('tut-shot'); tutNpcs(true); if (S.camTo) { S.camTo = null; S.camBack = 1.6; }
+    $(st.btn).classList.add('tut-pick');
+    const top = $(st.btn).closest('nav').getBoundingClientRect().top, up = Math.round(innerHeight - top);
+    dim.style.bottom = up + 'px'; dim.style.opacity = st.t ? 1 : 0;
+    if (st.t) { txt.style.bottom = up + 16 + 'px'; tutText(st, txt); }
+    else { txt.classList.add('out'); tut.timer = setTimeout(tutNext, 1100); } // 글 없이 잠깐 보여주고 바로 다음
     return;
   }
-  hole.style.opacity = 0; bub.style.bottom = '';
-  tutSwoosh(() => {
-    document.body.classList.add('tut-shot'); tutNpcs(false);
-    const [x, z, yaw, pitch] = st.at, d = S.dist, look = new THREE.Vector3(x, heightAt(x, z) + 1.2, z);
-    S.camTo = { look, pos: look.clone().add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d)) };
-    if (st.ball) { BALL.pos.set(st.ball[0], .2, st.ball[1]); BALL.vel.set(0, 0, 0); BALL.vy = 0; }
-  });
+  dim.style.bottom = '0px'; dim.style.opacity = 1; txt.style.bottom = '';
+  document.body.classList.add('tut-shot'); tutNpcs(false);
+  const [x, z, yaw, pitch] = st.at, d = S.dist, look = new THREE.Vector3(x, heightAt(x, z) + 1.2, z);
+  S.camTo = { look, pos: look.clone().add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d)) };
+  if (st.ball) { BALL.pos.set(st.ball[0], .2, st.ball[1]); BALL.vel.set(0, 0, 0); BALL.vy = 0; }
   (st.tags || []).forEach(([text, tx, ty, tz]) => { const t = document.createElement('div'); t.className = 't-tag'; t.textContent = text; t.style.opacity = 0; el.prepend(t); tut.tags.push({ el: t, v: new THREE.Vector3(tx, ty, tz) }); });
   setTimeout(() => tut.tags.forEach(t => t.el.style.opacity = 1), 1100);
-  tutBubble(st, bub); tut.timer = setTimeout(tutNext, 3400); // 싸라라락: 가만히 있어도 넘어가고, 톡 누르면 바로 다음
+  tutText(st, txt); tut.timer = setTimeout(tutNext, 3600); // 가만히 있어도 넘어가고, 톡 누르면 바로 다음
 }
-function tutBubble(st, bub) {
-  bub.classList.add('out');
+function tutText(st, txt) {
+  txt.classList.add('out');
   setTimeout(() => {
-    bub.querySelector('h3').textContent = st.t; const k = TUT.slice(0, tut.i + 1).filter(s => s.t).length - 1;
-    bub.querySelectorAll('.t-dots i').forEach((d, n) => d.classList.toggle('on', n === k));
-    bub.querySelector('.t-acts').innerHTML = st.last ? '<button type="button" class="t-go">놀러 가기</button>' : '<button type="button" class="sk">건너뛰기</button><button type="button" class="nx">다음</button>';
-    bub.classList.remove('out');
-  }, st.btn ? 150 : 450);
-}
-function tutSwoosh(fn) { // 슉: 아주 짧게 밝아졌다가 다음 장면으로
-  fn(); // 번쩍임 없이 카메라가 스르륵 따라감
+    txt.querySelector('h3').textContent = st.t; const k = TUT.slice(0, tut.i + 1).filter(s => s.t).length - 1;
+    txt.querySelectorAll('.t-dots i').forEach((d, n) => d.classList.toggle('on', n === k));
+    txt.querySelector('.t-acts').innerHTML = st.last ? '<button type="button" class="t-go">놀러 가기</button>' : '<button type="button" class="lk sk">건너뛰기</button><button type="button" class="lk nx">다음</button>';
+    txt.classList.remove('out');
+  }, 300);
 }
 function tutNpcs(on) { NPCS.forEach(n => { if (n.c?.g) n.c.g.visible = on; }); }
 function tutTick() {
@@ -3754,7 +3736,7 @@ function tutTick() {
 function tutEnd() {
   if (!tut.on) return; tut.on = false; clearTimeout(tut.timer); cancelAnimationFrame(tut.raf);
   try { localStorage.setItem('yn-tut', '1'); } catch {}
-  tutNpcs(true); if (S.camTo) { S.camTo = null; S.camBack = 1.6; } const sv = tut.save; BALL.pos.copy(sv.ball); BALL.vel.set(0, 0, 0);
+  tutNpcs(true); document.querySelectorAll('.tool.tut-pick').forEach(b => b.classList.remove('tut-pick')); if (S.camTo) { S.camTo = null; S.camBack = 1.6; } const sv = tut.save; BALL.pos.copy(sv.ball); BALL.vel.set(0, 0, 0);
   tut.tags.forEach(t => t.el.remove()); tut.tags = [];
   const el = $('tut'); el.hidden = true; el.innerHTML = ''; el.onclick = null; document.body.classList.remove('tut-on', 'tut-shot');
   if (tut.after) setTimeout(tut.after, 400);
