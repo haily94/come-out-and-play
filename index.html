@@ -1101,6 +1101,8 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 .card .notice.sub { margin: -10px 4px 6px; padding: 0; background: none; border: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
 .card .clue b { font-size: 16px; }
 .card .ticket dl { font-size: 12px; }
+/* 반투명 카드 안 보조 버튼: 카드에 묻히지 않게 흰색 90% */
+.card .jelly.plain, #sheet .jelly.plain, #gacha .card .jelly.plain { background: rgba(255, 255, 255, .9); }
 /* 첫 방문 튜토리얼 (E안): 박스 없이 아래쪽만 살짝 어둡게 + 흰 글씨. 카메라만 놀거리로 날아감 */
 #tut { position: fixed; inset: 0; z-index: 60; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #tut .t-dim { position: fixed; left: 0; right: 0; bottom: 0; height: 360px; background: linear-gradient(rgba(36, 30, 48, 0), rgba(36, 30, 48, .62)); pointer-events: none; transition: bottom .35s, opacity .35s; }
