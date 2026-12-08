@@ -1078,6 +1078,8 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 #licPop .lic-f { margin: 14px 0 0; text-align: center; font: 400 12px/1.5 var(--font-ui); color: rgba(34, 34, 34, .55); }
 /* 가이드: 팝업 카드 모서리 24 */
 .card, #gacha .card, #sheetCard, .join-card, #licPop .lic-card { border-radius: 24px; }
+.agree .pp-link, #licPop .lic-f a { color: var(--accent); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
+.agree .pp-link { display: inline-block; margin-top: 8px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1330,7 +1332,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.</pre></details>
-      <p class="lic-f">음악·효과음·캐릭터·건물·메뉴 아이콘은 직접 만들었어.<br>항목을 누르면 라이선스 전문을 볼 수 있어.</p>
+      <p class="lic-f"><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a> · <a href="terms.html" target="_blank" rel="noopener">이용약관</a><br>음악·효과음·캐릭터·건물·메뉴 아이콘은 직접 만들었어.<br>항목을 누르면 라이선스 전문을 볼 수 있어.</p>
     </div>
   </div>
 </section>
@@ -3657,6 +3659,35 @@ function join() {
   $('hint').textContent = MOBILE ? '바닥을 톡 눌러 걸어가 · 끌어서 둘러봐' : '바닥을 클릭해 걸어가 · 끌어서 둘러봐';
   updateMineN(); updateOnline();
   setTimeout(() => sayIt(NPCS[0], `${nick}님 안녕~ ^^`), 1200);
+  flushPending(); capLink();
+}
+
+/* ---------- 꼬깃캡슐 서버 (구글 앱스 스크립트, 무료) ----------
+   주소를 넣으면: 묻을 때 서버에 보관 → 여는 날 아침 9시 메일 → 메일 링크(?c=&k=)로 어느 기기에서든 열기.
+   비워 두면 예전처럼 이 기기 안에만 저장. */
+const CAPSULE_API = 'https://script.google.com/macros/s/AKfycbwRx6iN6WW75v3B0__0xs9Z4h23g6d7K8N4wIno4AYuulnDG64cRibrBLyxdbu_fcQ_/exec';
+const apiPost = o => fetch(CAPSULE_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(r => r.json());
+function sendCapsule(rec, email) {
+  const body = { action: 'bury', agree: true, email, openAt: rec.openAt, name: rec.name, mode: rec.mode, friend: rec.friend, note: rec.note, photo: rec.photo || '', x: rec.x, z: rec.z, clue: rec.clue, mark: rec.mark };
+  return apiPost(body).then(r => { if (!r.ok) throw r; rec.sid = r.id; rec.key = r.key; delete rec.pending; saveMine(); return r; })
+    .catch(r => { if (r && r.err && r.err !== 'server') { delete rec.pending; saveMine(); return r; } rec.pending = email; saveMine(); return { ok: false, err: 'net' }; });
+}
+// 인터넷이 끊겨 못 보낸 캡슐은 다음에 들어올 때 다시 보냄
+function flushPending() { if (CAPSULE_API) mine.filter(c => c.pending && !c.sid).forEach(c => sendCapsule(c, c.pending)); }
+// 메일 링크로 들어오면: 서버에서 캡슐을 받아 지도에 놓고 찾으러 감
+function capLink() {
+  const q = new URLSearchParams(location.search), id = q.get('c'), k = q.get('k');
+  if (!CAPSULE_API || !id || !k) return;
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  fetch(`${CAPSULE_API}?action=open&id=${encodeURIComponent(id)}&k=${encodeURIComponent(k)}`).then(r => r.json()).then(r => {
+    if (!r.ok) { toast(r.err === 'early' ? `아직 열어볼 날이 아니야 · ${fmtDate(new Date(r.openAt)).slice(0, 10)}` : '보관 기간이 지나서 캡슐이 지워졌어'); return; }
+    const c = r.c; let rec = mine.find(m => m.sid === c.id);
+    if (!rec) {
+      rec = { id: 's' + c.id, sid: c.id, x: c.x, z: c.z, name: c.name, openAt: c.openAt, mode: c.mode, friend: c.friend || null, email: '', note: c.note, photo: c.photo || null, thumb: c.photo || null, mark: c.mark || 'ribbon', clue: c.clue, createdAt: c.createdAt };
+      mine.push(rec); saveMine(); addMarker({ ...rec, owner: rec.name, mine: true }); updateMineN();
+    }
+    setTimeout(() => { toast('메일 링크로 들어왔어. 캡슐지도 힌트를 따라 캡슐을 찾아봐'); startHunt(rec); }, 900);
+  }).catch(() => toast('캡슐을 불러오지 못했어. 잠시 뒤 다시 링크를 눌러 봐'));
 }
 
 /* ---------- 꼬깃캡슐 흐름 ---------- */
@@ -3744,7 +3775,7 @@ function renderSheet() {
       </label>
       <div class="agree">
         <label class="chk"><input type="checkbox" id="ok1" ${cap.ok1 ? 'checked' : ''}><span>[필수] 개인정보 수집·이용에 동의해</span></label>
-        <details><summary>자세히 보기</summary><dl><dt>항목</dt><dd>이메일 주소, 쪽지, 사진</dd><dt>목적</dt><dd>여는 날 알림 메일(링크만) 보내기, 캡슐 열어 보여주기</dd><dt>보관</dt><dd>캡슐을 연 날로부터 30일 뒤 모두 삭제, 열지 않으면 여는 날로부터 90일 뒤 삭제</dd><dt>거부</dt><dd>동의하지 않으면 캡슐을 묻을 수 없어</dd></dl></details>
+        <details><summary>자세히 보기</summary><dl><dt>항목</dt><dd>이메일 주소, 쪽지, 사진</dd><dt>목적</dt><dd>여는 날 알림 메일(링크만) 보내기, 캡슐 열어 보여주기</dd><dt>보관</dt><dd>캡슐을 연 날로부터 30일 뒤 모두 삭제, 열지 않으면 여는 날로부터 90일 뒤 삭제</dd><dt>보관 장소</dt><dd>구글 서버(미국)</dd><dt>거부</dt><dd>동의하지 않으면 캡슐을 묻을 수 없어</dd></dl><a class="pp-link" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></details>
         <label class="chk"><input type="checkbox" id="ok2" ${cap.ok2 ? 'checked' : ''}><span>[필수] 만 14세 이상이야</span></label>
       </div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly post" data-a="bury" id="buryBtn">꼬깃캡슐 묻기</button></div>`;
@@ -3827,6 +3858,7 @@ function bury() {
   const at = dayStart(cap.at).getTime() + 9 * 36e5, sp = cap.spot; // 그날 오전 9시에 알림
   const rec = { id: Date.now().toString(36), x: sp.x, z: sp.z, name: S.me.name, openAt: at, mode: cap.mode, friend: cap.friend?.name || null, email: maskEmail(cap.email), note: cap.note, photo: cap.photo, thumb: cap.thumb, mark: cap.mark, clue: clueFor(sp.x, sp.z), createdAt: Date.now() };
   mine.push(rec); cap.rec = rec; saveMine();
+  if (CAPSULE_API) sendCapsule(rec, cap.email).then(r => { if (r.ok) toast(`${fmtDate(new Date(at)).slice(0, 10)} 아침에 메일로 알려줄게`); else if (r.err === 'net') toast('인터넷이 불안정해서 다음에 들어올 때 알림을 다시 신청할게'); else if (r.err === 'limit') toast('오늘은 이 메일로 더 묻을 수 없어. 내일 다시 해 봐'); });
   sheet.hidden = true;
   dropCapsule(sp, () => {
     hole.visible = false;
@@ -3924,7 +3956,7 @@ function showMail(r) {
       <div class="clue"><small>캡슐지도 힌트</small><b>${r.clue}</b></div>
       <button type="button" class="jelly post" data-m="go">지금 확인하러 가기</button>
     </div>
-    <p class="muted">미리보기라 실제 메일은 가지 않아. 정식 버전에선 이 버튼을 누르면 운동장으로 바로 와.</p>`;
+    ${CAPSULE_API ? '' : '<p class="muted">미리보기라 실제 메일은 가지 않아. 정식 버전에선 이 버튼을 누르면 운동장으로 바로 와.</p>'}`;
   $('mail').hidden = false; $('mail').dataset.id = r.id;
 }
 $('mail').addEventListener('click', e => {
