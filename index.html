@@ -1079,7 +1079,7 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 /* 가이드: 팝업 카드 모서리 24 */
 .card, #gacha .card, #sheetCard, .join-card, #licPop .lic-card { border-radius: 24px; }
 .agree .pp-link, #licPop .lic-f a { color: var(--accent); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
-.agree .pp-link { display: inline-block; margin-top: 8px; }
+.agree .pp-link { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3782,7 +3782,7 @@ function renderSheet() {
       </label>
       <div class="agree">
         <label class="chk"><input type="checkbox" id="ok1" ${cap.ok1 ? 'checked' : ''}><span>[필수] 개인정보 수집·이용에 동의해</span></label>
-        <details><summary>자세히 보기</summary><dl><dt>항목</dt><dd>이메일 주소, 쪽지, 사진</dd><dt>목적</dt><dd>여는 날 알림 메일(링크만) 보내기, 캡슐 열어 보여주기</dd><dt>보관</dt><dd>캡슐을 연 날로부터 30일 뒤 모두 삭제, 열지 않으면 여는 날로부터 90일 뒤 삭제</dd><dt>보관 장소</dt><dd>구글 서버(미국)</dd><dt>거부</dt><dd>동의하지 않으면 캡슐을 묻을 수 없어</dd></dl><a class="pp-link" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></details>
+        <details><summary>자세히 보기</summary><dl><dt>항목</dt><dd>이메일 주소, 쪽지, 사진</dd><dt>목적</dt><dd>여는 날 알림 메일(링크만) 보내기, 캡슐 열어 보여주기</dd><dt>보관</dt><dd>캡슐을 연 날로부터 30일 뒤 모두 삭제, 열지 않으면 여는 날로부터 90일 뒤 삭제</dd><dt>장소</dt><dd>구글 서버(미국)</dd><dt>거부</dt><dd>동의하지 않으면 캡슐을 묻을 수 없어</dd></dl><a class="pp-link" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></details>
         <label class="chk"><input type="checkbox" id="ok2" ${cap.ok2 ? 'checked' : ''}><span>[필수] 만 14세 이상이야</span></label>
       </div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly post" data-a="bury" id="buryBtn">꼬깃캡슐 묻기</button></div>`;
