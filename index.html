@@ -3700,7 +3700,8 @@ const TUT = [
 ];
 const tut = { on: false, i: -1, timer: 0, tags: [], save: null, raf: 0 };
 const TUT_N = TUT.filter(s => s.t).length;
-function tutNeeded() { try { return !localStorage.getItem('yn-tut'); } catch { return false; } }
+const TUT_ON = false; // 튜토리얼 잠시 끔 (디자인 다시 정하는 중)
+function tutNeeded() { if (!TUT_ON) return false; try { return !localStorage.getItem('yn-tut'); } catch { return false; } }
 function tutStart(after) {
   const me = S.me, el = $('tut'); tut.on = true; tut.after = after; tut.i = -1;
   tut.save = { ball: BALL.pos.clone() };
