@@ -3214,7 +3214,7 @@ function tapAt(cx, cy) {
   if (tt && !tt.object.userData.touch) tt.object.userData.touch = act.find(t => t.hand.userData.sprite === tt.object);
   if (tt) { const gp = ray.intersectObjects([ground])[0]?.point; if (gp) { gp.sx = cx; gp.sy = cy; } touchPlay(tt.object.userData.touch, gp); return; }
   const hit = ray.intersectObjects(S.map === 'hill' ? [hillGround] : [ground])[0];
-  if (hit) { stand(S.me); S.me.seatGoal = null; S.me.onArrive = null; S.me._rr = 0; routeTo(S.me, { x: hit.point.x, z: hit.point.z }); S.moved = true; ripple(hit.point); }
+  if (hit) { stand(S.me); S.me.seatGoal = null; S.me.onArrive = null; S.me._rr = 0; if (S.hunt) { S.hunt = null; ctxKey = ''; } routeTo(S.me, { x: hit.point.x, z: hit.point.z }); S.moved = true; ripple(hit.point); } // 직접 다른 데로 걸어가면 '찾는 중'도 끝
 }
 // 탭한 자리에 작은 동그라미
 const rip = add(scene, new THREE.RingGeometry(.18, .26, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }), 0, .03, 0, { cast: false, receive: false });
@@ -4188,7 +4188,7 @@ function startHunt(r) {
     const me = S.me; if (!me || S.hunt !== r.id) return; stand(me);
     const a = Math.atan2(me.pos.x - r.x, me.pos.z - r.z);
     routeTo(me, { x: r.x + Math.sin(a) * 1.1, z: r.z + Math.cos(a) * 1.1 });
-    me.onArrive = () => { me.rot = Math.atan2(-(r.x - me.pos.x), -(r.z - me.pos.z)); ctxKey = ''; };
+    me.onArrive = () => { me.rot = Math.atan2(-(r.x - me.pos.x), -(r.z - me.pos.z)); S.hunt = null; ctxKey = ''; }; // 도착하면 '찾는 중' 끝 → 캡슐 앞 카드로
     S.moved = true;
   };
   if (S.map !== 'hill') { goMap('hill'); setTimeout(go, 1400); } else go();
