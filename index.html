@@ -3891,7 +3891,7 @@ function renderSheet() {
   } else if (s === 0 && cap.role === 'host' && !cap.pair) {
     card.innerHTML = `<header><div class="rv-h"><h2 id="sheetT">언제 <em>열어볼까?</em></h2><p class="muted">열어볼 날과 표식을 정하면 암호가 생겨</p></div><button type="button" class="x" data-a="close" aria-label="닫기">✕</button></header>` + `
       ${datePick()}
-      <div class="grp"><div class="lbl">묻은 자리 표식<small>표식은 나와 친구만 볼 수 있어</small></div>${marksHTML()}</div>
+      <div class="grp"><div class="lbl">묻은 자리 표식</div>${marksHTML()}</div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly pink" data-a="mkcode" ${cap.making ? 'disabled' : ''}>${cap.making ? '만드는 중' : '암호 만들기'}</button></div>`;
   } else if (s === 0 && cap.role === 'host') {
     card.innerHTML = head('<em>암호</em> 만들었어') + `
