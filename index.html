@@ -3891,7 +3891,7 @@ function renderSheet() {
       ${cap.friend ? '' : '<div class="waiting"><i></i>친구를 기다리는 중…</div>'}
       <div class="code" aria-live="polite"><span>친구에게 이 암호를 알려 줘</span><span class="digits">${cap.pair.code}</span></div>
       ${cap.friend ? pairCard() : ''}
-      <p class="notice sub">*친구가 '암호 입력하기'에 이 암호를 넣으면 한 캡슐에 같이 묻어</p>
+      <p class="notice sub">*친구가 '암호 입력하기'에 이 암호를 넣으면 돼</p>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly pink" data-a="next" ${cap.friend ? '' : 'disabled'}>쪽지 쓰러 가기</button></div>`;
   } else if (s === 0 && cap.role === 'guest' && !cap.friend) {
     card.innerHTML = head('암호 <em>입력하기</em>') + `
