@@ -4668,8 +4668,8 @@ function gcResult() {
   else {
     const [rn, rc] = GC_RAR[it.r];
     body = `<div class="gr-art">${gcImg(it.id)}</div><span class="gr-rar ${rc}">${rn}</span><p class="gr-name">${it.name}</p>` + (r.isNew
-      ? `<p class="gr-desc">${it.d}</p><div class="gr-dex"><div class="t"><b>${r.n === GI.length ? '도감을 다 모았어' : '도감에 새로 들어갔어'}</b><span>${r.n} / ${GI.length}</span></div><div class="gr-bar"><i style="width:${r.n / GI.length * 100}%"></i></div></div>`
-      : `<div class="gr-dex dull"><div class="t"><span>이미 도감에 있어</span><span>${r.n} / ${GI.length}</span></div></div>`);
+      ? `<p class="gr-desc">${it.d}</p><div class="gr-dex"><div class="t"><b>${r.n === GI.length ? '보물함을 다 채웠어!' : '내 보물함에 추가됐어!'}</b><span>${r.n} / ${GI.length}</span></div><div class="gr-bar"><i style="width:${r.n / GI.length * 100}%"></i></div></div>`
+      : `<div class="gr-dex dull"><div class="t"><span>이미 보물함에 있어</span><span>${r.n} / ${GI.length}</span></div></div>`);
   }
   gcCard(head + body + acts);
 }
