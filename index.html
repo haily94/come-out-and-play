@@ -4004,7 +4004,14 @@ function dropCapsule(sp, done) { capMesh.visible = true; capMesh.position.set(sp
 
 /* ---------- 내 캡슐 목록 ---------- */
 function updateMineN() { $('mineN').innerHTML = `${mine.length}<span class="sfx">개 묻어둠</span>`; }
-function updateOnline() { $('onlineN').innerHTML = `${people.length}<span class="sfx">명 접속중</span>`; const l = $('liveN'); if (l) l.textContent = people.length; }
+// 접속 인원: 진짜 접속자 수 (메일 서버가 2분마다 받는 신호로 셈). 서버에 못 닿으면 나 혼자 = 1
+let liveN = 1; const liveSid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6);
+function updateOnline() { $('onlineN').innerHTML = `${liveN}<span class="sfx">명 접속중</span>`; const l = $('liveN'); if (l) l.textContent = liveN; }
+function liveBeat() {
+  if (!CAPSULE_API || document.hidden) return;
+  fetch(CAPSULE_API + '?action=hb&s=' + liveSid).then(r => r.json()).then(d => { if (d && d.ok && d.n > 0) { liveN = d.n; updateOnline(); } }).catch(() => {});
+}
+setInterval(liveBeat, 120000); setTimeout(liveBeat, 500); document.addEventListener('visibilitychange', () => { if (!document.hidden) liveBeat(); });
 // 쪽지와 사진은 열기 전엔 목록에서도 보이지 않음 (열어볼 날의 설렘을 위해)
 function saveMine() {
   if (store.set('yp-capsules', JSON.stringify(mine))) return;
