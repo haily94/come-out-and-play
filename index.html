@@ -1131,7 +1131,8 @@ details dl { font-size: 12px; }
 .rv-sl { flex: 0 0 86%; scroll-snap-align: center; display: grid; gap: 8px; align-content: start; }
 .rv-sl:only-child { flex-basis: 100%; }
 .rv-sl .paper-txt { height: 224px; min-height: 0; overflow-y: auto; }
-.rv-sl .reveal-photo { margin-top: 12px; }
+.rv-sl .reveal-photo.polaroid { width: 94%; margin-top: 12px; transform: rotate(1.5deg); } /* 쪽지와 비슷한 크기 */
+.rv-sl .reveal-photo img { aspect-ratio: 1; object-fit: cover; }
 .rv-dots { display: flex; gap: 6px; justify-content: center; }
 .rv-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(34, 34, 34, .15); transition: width .25s, background .25s; }
 .rv-dots i.on { width: 18px; background: #222; }
@@ -4236,7 +4237,7 @@ function showReveal(r) {
     sl.push(`<div class="rv-sl"><p class="lbl">내가 쓴 쪽지</p><div class="paper"><div class="to">To. ${esc(fn)}</div><p class="paper-txt">${esc(r.note || '(사진만 담았어)')}</p></div></div>`);
     if (ph) sl.push(`<div class="rv-sl"><p class="lbl">내가 같이 넣은 사진</p>${polaroid(ph, '내가 담은 사진')}</div>`);
     if (m) {
-      sl.push(`<div class="rv-sl"><p class="lbl">${esc(josa(fn, '이', '가'))} 나한테 쓴 쪽지</p><div class="paper"><div class="to">From. ${esc(fn)}</div><p class="paper-txt">${esc(m.note || '(사진만 담았어)')}</p></div></div>`);
+      sl.push(`<div class="rv-sl"><p class="lbl">${esc(josa(fn, '이', '가'))} 써준 쪽지</p><div class="paper"><div class="to">From. ${esc(fn)}</div><p class="paper-txt">${esc(m.note || '(사진만 담았어)')}</p></div></div>`);
       if (m.photo) sl.push(`<div class="rv-sl"><p class="lbl">${esc(josa(fn, '이', '가'))} 같이 넣은 사진</p>${polaroid(m.photo, `${fn} 사진`)}</div>`);
     }
     body = `<div class="rv-car">${sl.join('')}</div>${sl.length > 1 ? `<div class="rv-dots">${sl.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}`;
