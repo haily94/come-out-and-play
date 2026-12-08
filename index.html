@@ -1076,6 +1076,8 @@ body.pop-bm #labels, body.pop-lic #labels, body.pop-sheet #dock { visibility: hi
 #licPop .lic-r i { font: 500 12px/1 var(--font-ui); font-style: normal; color: var(--accent); background: rgba(108, 86, 214, .1); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 #licPop .lic-r pre { margin: 0; padding: 0 14px 14px; white-space: pre-wrap; word-break: break-word; font: 400 12px/1.5 var(--font-ui); color: rgba(34, 34, 34, .7); max-height: 240px; overflow-y: auto; }
 #licPop .lic-f { margin: 14px 0 0; text-align: center; font: 400 12px/1.5 var(--font-ui); color: rgba(34, 34, 34, .55); }
+/* 가이드: 팝업 카드 모서리 24 */
+.card, #gacha .card, #sheetCard, .join-card, #licPop .lic-card { border-radius: 24px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4551,7 +4553,7 @@ function gcCoinView() {
   gcSet({ title: '잊지마 문방구 <em>뽑기</em>', sub: gcWallet(), glow: 'rgba(255,140,120,.16)',
     stage: `<div class="gc-mach">${gcImg('mach', '', 420) || GC_MACH}<div class="gc-coin">${GC_COIN}</div></div>`,
     hint: poor ? '용돈이 모자라<br><b>얼음땡 빙수가게</b>에서 벌어 와!' : '동전을 넣고 손잡이를 돌려 봐',
-    ctrl: `<button type="button" class="gc-b ghost" data-gc="dex">내 보물함</button>${poor ? '<button type="button" class="gc-b go-shop" data-gc="shop">🍧 빙수가게 가서 벌기</button>' : `<button type="button" class="gc-b" data-gc="pay">${COIN_I}500원 넣기</button>`}` });
+    ctrl: `<button type="button" class="gc-b ghost" data-gc="dex">내 보물함</button>${poor ? '<button type="button" class="gc-b go-shop" data-gc="shop">빙수가게 가서 벌기</button>' : `<button type="button" class="gc-b" data-gc="pay">${COIN_I}500원 넣기</button>`}` });
 }
 function gcPay() {
   if (!wallet.spend(GC.price)) { toastShop(); return; }
@@ -4745,7 +4747,7 @@ function dgPayView() {
   dgs.phase = 'pay'; const fr = dgLoad().free, poor = !fr && wallet.coins < DG.price;
   gcSet({ title: '달고나 <em>해 볼래?</em>', sub: dgWallet(), glow: 'rgba(240,170,80,.24)', stage: `<div class="dg-disc">${gcImg('dal_plain', '', 420)}<canvas class="dg-cv" id="dgPreview"></canvas></div>`,
     hint: poor ? '용돈이 모자라<br><b>얼음땡 빙수가게</b>에서 벌어 와!' : '직접 녹여 만들고 바늘로 모양을 따 봐<br>안 깨고 따면 아저씨가 <b>하나 더</b> 줘!',
-    ctrl: poor ? '<button type="button" class="gc-b go-shop" data-dg="shop">🍧 빙수가게 가서 벌기</button>' : `<button type="button" class="gc-b" data-dg="pay">${fr ? `🎁 공짜로 하기 · ${fr}판 남음` : `${COIN_I}300원 내기`}</button>` });
+    ctrl: poor ? '<button type="button" class="gc-b go-shop" data-dg="shop">빙수가게 가서 벌기</button>' : `<button type="button" class="gc-b" data-dg="pay">${fr ? `🎁 공짜로 하기 · ${fr}판 남음` : `${COIN_I}300원 내기`}</button>` });
   dgDraw(gq('dgPreview'), 'star', null, 0); // 미리보기는 별
 }
 function dgPay() {
