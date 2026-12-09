@@ -806,7 +806,7 @@ function chalkboardTex() {
     x.fillStyle = '#fbf6e8'; x.font = '84px "BRBaskin", sans-serif'; x.fillText('MENU', w / 2, 82);
     x.strokeStyle = 'rgba(251,246,232,.7)'; x.lineWidth = 3; x.beginPath(); x.moveTo(150, 135); x.lineTo(490, 135); x.stroke();
     x.textAlign = 'left'; x.font = '50px "BRBaskin", sans-serif';
-    [['빙수', '1,000', '#fbf6e8'], ['토핑', '무한', '#ffd6a0'], ['완벽', '+500', '#ffe17a']].forEach(([a, b, c], i) => {
+    [['빙수', '500', '#fbf6e8'], ['토핑', '무한', '#ffd6a0'], ['완벽', '+300', '#ffe17a']].forEach(([a, b, c], i) => {
       const y = 205 + i * 86; x.fillStyle = c; x.fillText(a, 92, y);
       x.textAlign = 'right'; x.fillText(b, w - 92, y); x.textAlign = 'left';
       x.fillStyle = 'rgba(251,246,232,.35)'; for (let d = 220; d < w - 260; d += 18) x.fillRect(d, y + 4, 7, 4);
@@ -1419,9 +1419,9 @@ const SPECIALS = {
   plain: { name: '얼음만', desc: '토핑 없이 완벽한 높이만 통과', say: h => `토핑 없이 딱 ${h}cm만. 오차 없이!` },
   rush: { name: '급한 손님', desc: '얼음이 훨씬 빨라', say: (h, t) => `급해! ${h}cm, ${t} 빨리!` },
 };
-const SPECIAL_BONUS = 1000;
+const SPECIAL_BONUS = 500;
 const LV_EVERY = 3; // 손님 3명 성공마다 레벨 1 오름
-const PAY = { base: 1000, perfect: 500, ask: 500, combo: 200, comboMax: 1000, premiumMax: 1000, part: .4 }; // ask: 힌트 값(가진 돈에서 바로 냄), premium: 산 토핑 한 종류당 +, part: 높이만 틀렸을 때 받는 비율
+const PAY = { base: 500, perfect: 300, ask: 500, combo: 100, comboMax: 500, premiumMax: 500, part: .4 }; // 빙수 단가 500 (보너스도 100원 단위로 함께 줄임) // ask: 힌트 값(가진 돈에서 바로 냄), premium: 산 토핑 한 종류당 +, part: 높이만 틀렸을 때 받는 비율
 function makeSpecial(o, R) {
   const type = Object.keys(SPECIALS)[Math.floor(R() * 4)];
   o.special = type;
@@ -1524,7 +1524,7 @@ function serve() {
   const o = S.order, g = S.grind.verdict, counts = countPlaced(), lines = [];
   TOP_KEYS.forEach(k => { const w = o.tops[k] || 0, m = counts[k] || 0; if (m < w) lines.push(`${TOPS[k]} ${w - m}개 부족`); if (m > w) lines.push(`${TOPS[k]} ${m - w}개 초과`); });
   const iceOK = g.grade !== 'miss', topOK = !lines.length, ok = iceOK && topOK, part = !iceOK && topOK; // part: 높이는 틀렸지만 토핑은 다 맞음
-  const premium = Math.min(PAY.premiumMax, Object.keys(o.tops).reduce((a, k) => a + topPremium(k), 0)); // 산 토핑이 들어간 빙수는 더 비쌈: 토핑 종류마다 한 번만(개수 X), 합쳐서 최대 1,000원
+  const premium = Math.min(PAY.premiumMax, Object.keys(o.tops).reduce((a, k) => a + topPremium(k), 0)); // 산 토핑이 들어간 빙수는 더 비쌈: 토핑 종류마다 한 번만(개수 X), 합쳐서 최대 500원
   const lvBefore = lvOf(prog.xp);
   let bonus = 0, comboBonus = 0;
   // 완벽이 연달아 나오면 콤보. 완벽이 아니거나 실패하면 콤보가 끊김
@@ -1615,8 +1615,8 @@ const LV_AT = [0, 5, 12, 22, 35, 50, 70, 95, 125, 160];
 const LV_NAME = ['새내기 알바', '얼음 담당', '토핑 담당', '빙수 견습생', '빙수 요리사', '빙수 장인', '빙수 달인', '골목 명물', '전설의 빙수가', '얼음땡 사장님'];
 const lvOf = xp => { let i = 0; while (i + 1 < LV_AT.length && xp / 2 >= LV_AT[i + 1]) i++; return i; };
 const lvInfo = () => { const i = lvOf(prog.xp); return { lv: i + 1, name: LV_NAME[i], need: i + 1 < LV_AT.length ? Math.ceil(LV_AT[i + 1] - prog.xp / 2) : 0 }; };
-// 산 토핑 추가금: 상점 가격의 10% (3,000원 토핑 → +300원 … 8,000원 토핑 → +800원)
-const topPremium = k => { const t = TOP_SHOP.find(x => x[0] === k); return t ? Math.round(t[1] / 1000) * 100 : 0; };
+// 산 토핑 추가금: 상점 가격의 5%를 100원 단위로 (3,000원 토핑 → +200원 … 8,000원 토핑 → +400원)
+const topPremium = k => { const t = TOP_SHOP.find(x => x[0] === k); return t ? Math.round(t[1] / 2000) * 100 : 0; };
 const COIN_SVG = '<svg class="coin" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="96" fill="#F7CF4D"/><path d="M60 196 A96 96 0 0 0 224 128 A96 96 0 0 1 60 196Z" fill="#E0A82A"/><circle fill="none" stroke="#B07E12" stroke-width="15.1" stroke-linecap="round" stroke-linejoin="round" cx="128" cy="128" r="96"/><circle cx="128" cy="128" r="70" fill="none" stroke="#E5B436" stroke-width="10"/><path fill="none" stroke="#8A5E00" stroke-width="15.1" stroke-linecap="round" stroke-linejoin="round" d="M86 100 L106 166 L128 118 L150 166 L170 100"/></svg>';
 // 인테리어 테마: 간판 + 벽 + 타일 + 카운터 + 의자·테이블 + 뒤 작업대 색이 한꺼번에 바뀜
 const THEMES = {
@@ -1743,7 +1743,7 @@ function renderCombo() {
   if (c > 0) {
     el.hidden = false;
     el.querySelector('.ring').textContent = `×${c}`;
-    // 칸 하나 = 보너스 200원 (2연속부터, 최대 5칸)
+    // 칸 하나 = 보너스 100원 (2연속부터, 최대 5칸)
     el.querySelectorAll('.pips i').forEach((p, i) => p.classList.toggle('on', i < c - 1));
     el.setAttribute('aria-label', `완벽 ${c}연속`);
     el.classList.add('bump');
@@ -1800,7 +1800,7 @@ function render() {
     const tab = S.shopTab;
     const body = tab === 'top'
       ? `<div class="shop-grid">${TOP_SHOP.map(([k, price, need]) => { const own = prog.owned.includes('top:' + k), lock = !own && !ADMIN.on && lvInfo().lv < need; return `<button type="button" class="item ${own ? 'own' : ''} ${lock ? 'lock' : ''}" data-act="buy" data-id="top:${k}" ${own ? 'disabled' : ''}>${THUMB[k] ? `<img src="${THUMB[k]}" alt="">` : ''}<span>${TOPS[k]}</span><span class="i-price">${own ? '보유 중' : lock ? `🔒 Lv.${need}부터` : won(price)}</span></button>`; }).join('')}</div>
-        <p class="i-note">구매한 토핑은 손님 주문에 섞여 나와. 구매한 토핑이 추가된 빙수는 토핑마다 +300~800원 더 받아!</p>`
+        <p class="i-note">구매한 토핑은 손님 주문에 섞여 나와. 구매한 토핑이 추가된 빙수는 토핑마다 +200~400원 더 받아!</p>`
       : [SHOP[S.shopFocus] ? S.shopFocus : 'char'].map(c => [c, SHOP[c]]).map(([c, g]) => `<div class="cats">${Object.entries(SHOP).map(([k, v]) => `<button type="button" data-act="cat" data-c="${k}" aria-pressed="${k === c}">${v.label}</button>`).join('')}</div><div class="deco"><div class="d-opts">${g.items.map(it => { const id = c + ':' + it[0], own = !it[2] || prog.owned.includes(id), on = prog.equip[c] === it[0]; return `<button type="button" class="opt ${on ? 'on' : ''}" data-act="buy" data-id="${id}" aria-pressed="${on}">${c === 'char' && PORTRAIT[it[0]] ? `<img class="face" src="${PORTRAIT[it[0]]}" alt="">` : `<i style="background:${swatch(c, it)}"></i>`}<span>${it[1]}</span><small>${on ? '사용 중' : own ? '보유' : won(it[2])}</small></button>`; }).join('')}</div></div>`).join('');
     panel.innerHTML = `<div class="shop-head"><h2>상점${ADMIN.on ? '<small class="admin-tag">관리자 · 모두 무료</small>' : ''}</h2><div class="shop-right"><span class="coins" aria-label="가진 돈"><svg class="coin" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="96" fill="#F7CF4D"/><path d="M60 196 A96 96 0 0 0 224 128 A96 96 0 0 1 60 196Z" fill="#E0A82A"/><circle fill="none" stroke="#B07E12" stroke-width="15.1" stroke-linecap="round" stroke-linejoin="round" cx="128" cy="128" r="96"/><circle cx="128" cy="128" r="70" fill="none" stroke="#E5B436" stroke-width="10"/><path fill="none" stroke="#8A5E00" stroke-width="15.1" stroke-linecap="round" stroke-linejoin="round" d="M86 100 L106 166 L128 118 L150 166 L170 100"/></svg>${prog.coins.toLocaleString('ko-KR')}</span><button type="button" class="x-btn" data-act="close" aria-label="저장하지 않고 닫기"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div></div>
       <div class="tabs" role="tablist"><button type="button" role="tab" data-act="stab" data-t="deco" aria-selected="${tab === 'deco'}">가게 꾸미기</button><button type="button" role="tab" data-act="stab" data-t="top" aria-selected="${tab === 'top'}">토핑 열기</button></div>
