@@ -199,8 +199,8 @@ details dd { margin: 0; }
 .caps { display: grid; gap: 10px; }
 /* 빈 상태: 회색 원형 아이콘 + 두 줄 (다른 빈 화면에도 같은 모양으로) */
 .empty { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 6px 0 10px; }
-.empty-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(31, 42, 47, .06); margin-bottom: 8px; }
-.empty-ic svg { width: 26px; height: 26px; color: #a7a39c; }
+.empty-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .72); margin-bottom: 8px; } /* 반투명 팝업 위에서도 잘 보이게 흰 원 */
+.empty-ic svg { width: 28px; height: 28px; color: var(--muted); }
 .empty b { font-size: 15px; font-weight: 500; color: var(--ink); }
 .empty span { font-size: 13px; color: var(--muted); line-height: 1.45; }
 .empty em { font-style: normal; color: var(--accent); font-weight: 600; }
@@ -3566,7 +3566,7 @@ function zoneName(p) {
   return '학교 잔디밭';
 }
 const ZONE_TIP = { '핵교 뒷동산': '마음에 드는 풀밭에서 여기 묻기를 눌러', '추억 나무 언덕': '보라 우체통 옆, 동산에서 제일 높은 곳이야', '동산 입구': '길을 따라 올라가면 추억 나무가 있어', '학교가 보이는 언덕': '저 아래 우리 학교 운동장이 보여',
-  '운동장': '공 앞에 서서 공을 꾹 눌렀다 떼면 슛! 짧게 누르면 살살 차', '사방치기 판': '돌을 던지고, 그 칸만 건너뛰며 깡충깡충 다녀와', '놀이터': '그네, 시소, 미끄럼틀, 정글짐, 철봉에 가까이 가 봐', '등나무 쉼터': '벤치에 앉아 쉬어 갈 수 있어', '학교 앞 골목': '문방구, 분식집, 빙수가게가 모여 있어',
+  '운동장': '공 앞에 서서 공을 꾹 눌렀다 떼면 슛! 짧게 누르면 살살 차', '사방치기 판': '돌을 던지고, 그 칸만 건너뛰며 깡충깡충 다녀와', '놀이터': '그네, 시소, 미끄럼틀, 정글짐, 철봉에 가까이 가 봐', '등나무 쉼터': '벤치에 앉아 쉬어 갈 수 있어', '학교 앞 골목': '문방구, 슈퍼마켓, 분식집, 빙수가게가 모여 있어',
   '화단': '물을 주면 꽃이 활짝 피어', '건물 앞 마당': '건물 앞에 화단이 있어', '학교 잔디밭': '꼬깃캡슐은 핵교 뒷동산에 묻어' };
 const COIN_I = '<svg width="17" height="17" viewBox="0 0 256 256" aria-hidden="true" style="margin-right:5px;vertical-align:-3px"><use href="#ic-coin"/></svg>';
 const BTN = (attr, label, cls = 'sky') => `<button type="button" class="jelly ${cls} small" ${attr}>${label}</button>`;
