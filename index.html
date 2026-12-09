@@ -3803,7 +3803,16 @@ function capLink() {
   const q = new URLSearchParams(location.search), id = q.get('c'), k = q.get('k');
   if (!CAPSULE_API || !id || !k) return;
   try { history.replaceState(null, '', location.pathname); } catch {}
-  fetch(`${CAPSULE_API}?action=open&id=${encodeURIComponent(id)}&k=${encodeURIComponent(k)}`).then(r => r.json()).then(r => {
+  // 이 폰에서 묻은 캡슐이면 서버를 기다리지 않고 바로 찾으러 감 (서버 응답은 사진 때문에 몇 초 걸릴 수 있음)
+  const known = mine.find(m => m.sid === id);
+  const load = (n = 0) => fetch(`${CAPSULE_API}?action=open&id=${encodeURIComponent(id)}&k=${encodeURIComponent(k)}`).then(r => r.json()).catch(e => { if (n < 1) return new Promise(res => setTimeout(res, 1500)).then(() => load(n + 1)); throw e; }); // 한 번 실패하면 잠깐 뒤 다시
+  if (known) { // 서버에서 받은 열어볼 날·짝꿍 정보로만 조용히 맞춰 둠
+    setTimeout(() => { toast('메일 링크로 들어왔어. 캡슐지도 힌트를 따라 캡슐을 찾아봐'); startHunt(known); }, 900);
+    load().then(r => { if (!r.ok) return; if (r.c.openAt) known.openAt = r.c.openAt; if (r.c.pid) known.pid = r.c.pid; known.key = known.key || k; saveMine(); ctxKey = ''; }).catch(() => {});
+    return;
+  }
+  toast('캡슐을 불러오는 중…');
+  load().then(r => {
     if (!r.ok) { toast(r.err === 'early' ? `아직 열어볼 날이 아니야 · ${fmtDate(new Date(r.openAt)).slice(0, 10)}` : '보관 기간이 지나서 캡슐이 지워졌어'); return; }
     const c = r.c; let rec = mine.find(m => m.sid === c.id);
     if (rec && c.pid) { rec.pid = c.pid; rec.key = rec.key || k; }
@@ -4244,8 +4253,10 @@ function showReveal(r) {
       if (m.photo) sl.push(`<div class="rv-sl"><p class="lbl">${esc(josa(fn, '이', '가'))} 같이 넣은 사진</p>${polaroid(m.photo, `${fn} 사진`)}</div>`);
     }
     body = `<div class="rv-car">${sl.join('')}</div>${sl.length > 1 ? `<div class="rv-dots">${sl.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}`;
-  } else body = `<div class="paper"><div class="to">${r.friend ? `From. ${esc(r.friend)}` : `To. 미래의 나`}</div><p class="paper-txt">${esc(r.note || '(사진만 담았어)')}</p><div class="cnt">${fmtDate(made)}</div></div>
-    ${ph ? polaroid(ph, '캡슐에 담은 사진') : ''}`;
+  } else { // 혼자 묻기: 사진이 있으면 쪽지 → 사진을 친구랑 같이 묻기와 같은 크기로 옆으로 넘겨 보기
+    const paper = `<div class="paper"><div class="to">${r.friend ? `From. ${esc(r.friend)}` : `To. 미래의 나`}</div><p class="paper-txt">${esc(r.note || '(사진만 담았어)')}</p><div class="cnt">${fmtDate(made)}</div></div>`;
+    body = ph ? `<div class="rv-car"><div class="rv-sl">${paper}</div><div class="rv-sl">${polaroid(ph, '캡슐에 담은 사진')}</div></div><div class="rv-dots"><i class="on"></i><i></i></div>` : paper;
+  }
   $('revealCard').innerHTML = `<header><div class="rv-h"><h2 id="revealT">${r.pid ? '꼬깃캡슐을' : '캡슐을'} <em>열었어!</em></h2><p class="muted">${r.pid ? `${when}에 ${esc(josa(r.friend || m?.name || '친구', '이랑', '랑'))} 같이 묻은 캡슐이야` : `${when}에 묻은 꼬깃캡슐`}</p></div><button type="button" class="x" data-r="x" aria-label="닫기">✕</button></header>
     ${body}
     ${del}
