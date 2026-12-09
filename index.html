@@ -4243,7 +4243,7 @@ function showReveal(r) {
   }
   const made = new Date(r.createdAt), when = `${made.getFullYear()}년 ${fmtShort(made)}`, ph = r.photo || r.thumb, m = r.mate;
   const del = `<p class="notice sub">*연 날로부터 30일 동안 '내 꼬깃캡슐'에서 다시 볼 수 있어</p>`;
-  const polaroid = (src, alt) => `<div class="polaroid reveal-photo"><i class="tape" aria-hidden="true"></i><img src="${src}" alt="${alt}"><span class="stamp">${fmtDate(made).slice(0, 10)}</span></div>`;
+  const polaroid = (src, alt) => `<div class="polaroid reveal-photo"><i class="tape" aria-hidden="true"></i><img src="${src}" alt="${alt}"></div>`; // 사진 밑 날짜는 뺌
   let body;
   if (r.pid) { // 친구랑 같이: 내 쪽지 → 내 사진 → 친구 쪽지 → 친구 사진, 옆으로 넘겨 보기
     const fn = r.friend || m?.name || '친구', sl = [];
