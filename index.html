@@ -27,6 +27,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* 폰이 글씨를 마음대로 키우지 않게 */
 body {
   margin: 0; overflow: hidden; background: var(--ground); color: var(--ink);
   font-family: var(--font-ui); font-size: 15px; letter-spacing: -.01em;
@@ -1174,6 +1175,7 @@ body.tut-on #hint, body.tut-on #coinTip { display: none; }
 /* 동의 박스: '자세히 보기'는 위 항목 글자 시작선에 맞추고 위 항목에 붙여서 한 묶음으로 */
 .chk { font-size: 13px; }
 .agree details { margin: -4px 0 4px 32px; }
+.actions > .jelly.plain:first-child:not(:only-child) { min-width: 88px; padding-left: 20px; padding-right: 20px; } /* '이전'이 동그라미처럼 보이지 않게 알약 폭 확보 */
 /* 내 꼬깃캡슐 목록: 아이콘 판 똑같이, 상태 태그는 제목 앞, 찾으러 가기는 카드 폭 꽉 */
 #mine .cap.cap2 { grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 4px; align-items: center; padding: 14px; }
 #mine .cap2 .cap-main { display: contents; }
