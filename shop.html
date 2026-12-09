@@ -806,7 +806,7 @@ function chalkboardTex() {
     x.fillStyle = '#fbf6e8'; x.font = '84px "BRBaskin", sans-serif'; x.fillText('MENU', w / 2, 82);
     x.strokeStyle = 'rgba(251,246,232,.7)'; x.lineWidth = 3; x.beginPath(); x.moveTo(150, 135); x.lineTo(490, 135); x.stroke();
     x.textAlign = 'left'; x.font = '50px "BRBaskin", sans-serif';
-    [['빙수', '500', '#fbf6e8'], ['토핑', '무한', '#ffd6a0'], ['완벽', '+300', '#ffe17a']].forEach(([a, b, c], i) => {
+    [['빙수', '500', '#fbf6e8'], ['토핑', '무한', '#ffd6a0'], ['완벽', '+200', '#ffe17a']].forEach(([a, b, c], i) => {
       const y = 205 + i * 86; x.fillStyle = c; x.fillText(a, 92, y);
       x.textAlign = 'right'; x.fillText(b, w - 92, y); x.textAlign = 'left';
       x.fillStyle = 'rgba(251,246,232,.35)'; for (let d = 220; d < w - 260; d += 18) x.fillRect(d, y + 4, 7, 4);
@@ -1421,7 +1421,7 @@ const SPECIALS = {
 };
 const SPECIAL_BONUS = 500;
 const LV_EVERY = 3; // 손님 3명 성공마다 레벨 1 오름
-const PAY = { base: 500, perfect: 300, ask: 500, combo: 100, comboMax: 500, premiumMax: 500, part: .4 }; // 빙수 단가 500 (보너스도 100원 단위로 함께 줄임) // ask: 힌트 값(가진 돈에서 바로 냄), premium: 산 토핑 한 종류당 +, part: 높이만 틀렸을 때 받는 비율
+const PAY = { base: 500, perfect: 200, ask: 500, combo: 100, comboMax: 500, premiumMax: 500, part: .4 }; // 빙수 단가 500 (보너스도 100원 단위로 함께 줄임) // ask: 힌트 값(가진 돈에서 바로 냄), premium: 산 토핑 한 종류당 +, part: 높이만 틀렸을 때 받는 비율
 function makeSpecial(o, R) {
   const type = Object.keys(SPECIALS)[Math.floor(R() * 4)];
   o.special = type;
