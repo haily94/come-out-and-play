@@ -982,7 +982,7 @@ body.gc-open #cv { filter: blur(9px) saturate(.9); transform: scale(1.04); } /* 
 .stats .coin-bi .q { font-size: 10px; }
 /* 손글씨(개구체): 22 */
 .note .to, .paper .to, .note textarea, .paper textarea, .paper-txt, .clue b { font-size: 22px; }
-.note textarea, .paper textarea, .paper-txt { font-size: 20px; } .note .to, .paper .to { font-size: 18px; } /* 쪽지 본문 20 · To. 18 */
+.note textarea, .paper textarea, .paper-txt, .card .paper-txt { font-size: 20px; } .note .to { font-size: 18px; } .paper .to { font-size: 20px; } /* 쪽지 본문 20 · 쪽지 To. 20 */
 
 /* 버튼 글씨는 전부 SemiBold (11/30) */
 .jelly, .jelly.pink, .jelly.sky, .jelly.plain, .jelly.post, .jelly.cta, .cta, #lostBtn, #gacha .gc-b, #gacha .gc-b.dg-stop { font-weight: 600; }
@@ -1131,8 +1131,9 @@ details dl { font-size: 12px; }
 .rv-sl { flex: 0 0 86%; scroll-snap-align: center; display: grid; gap: 8px; align-content: start; }
 .rv-sl:only-child { flex-basis: 100%; }
 .rv-sl .paper-txt { height: 224px; min-height: 0; overflow-y: auto; }
-.rv-sl .reveal-photo.polaroid { width: 94%; margin-top: 12px; transform: rotate(1.5deg); } /* 쪽지와 비슷한 크기 */
-.rv-sl .reveal-photo img { aspect-ratio: 1; object-fit: cover; }
+.rv-sl { grid-template-rows: auto 1fr; align-content: stretch; } .rv-sl:not(:has(> .lbl)) { grid-template-rows: 1fr; }
+.rv-sl .reveal-photo.polaroid { width: 100%; justify-self: stretch; margin-top: 0; transform: rotate(.6deg); display: flex; flex-direction: column; box-sizing: border-box; } /* 쪽지와 같은 폭·높이·윗선 */
+.rv-sl .reveal-photo img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; object-fit: cover; }
 .rv-dots { display: flex; gap: 6px; justify-content: center; }
 .rv-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(34, 34, 34, .15); transition: width .25s, background .25s; }
 .rv-dots i.on { width: 18px; background: #222; }
