@@ -982,7 +982,8 @@ body.gc-open #cv { filter: blur(9px) saturate(.9); transform: scale(1.04); } /* 
 .stats .coin-bi .q { font-size: 10px; }
 /* 손글씨(개구체): 22 */
 .note .to, .paper .to, .note textarea, .paper textarea, .paper-txt, .clue b { font-size: 22px; }
-.note textarea, .paper textarea, .paper-txt, .card .paper-txt { font-size: 20px; } .note .to, .paper .to { font-size: 18px; } /* 쪽지 본문 20 · To. 18 */
+.note textarea, .paper textarea, .paper-txt, .card .paper-txt { font-size: 18px; } .note .to, .paper .to { font-size: 18px; } /* 쪽지 본문 18 · To. 18 (쓸 때·열 때 같음) */
+.paper textarea, .paper-txt { word-break: keep-all; overflow-wrap: anywhere; } /* 단어 중간에서 줄 안 바뀌게 (아주 긴 글자는 끊어서) */
 
 /* 버튼 글씨는 전부 SemiBold (11/30) */
 .jelly, .jelly.pink, .jelly.sky, .jelly.plain, .jelly.post, .jelly.cta, .cta, #lostBtn, #gacha .gc-b, #gacha .gc-b.dg-stop { font-weight: 600; }
