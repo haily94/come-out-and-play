@@ -386,7 +386,7 @@ body.home-min #panel { background: none; border: 0; box-shadow: none; -webkit-ba
 .lv-top b { font: 600 16px/1.2 var(--font-ui); color: var(--ink); }
 .lvbox p { margin: 0; font: 500 13px/1.3 var(--font-ui); color: var(--muted); }
 .lvbox p em { font-style: normal; color: var(--accent); font-weight: 600; }
-/* 힌트 버튼: 코인 아이콘 −500 */
+/* 힌트 버튼: 코인 아이콘 −200 */
 .ask-wrap { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
 .ask-q { font: 500 14px/1.2 var(--font-ui); color: var(--ink); white-space: nowrap; }
 .ask { display: inline-flex; align-items: center; gap: 4px; flex: none; }
@@ -494,7 +494,7 @@ body.home-min #panel .btn.main { height: 52px; font-size: 18px; } /* 홈 화면 
 #panel .btn:not(.go):not(.stop), #panel .row .btn:not(.go):not(.stop), #panel .btn-row .btn, #panel .btn.go, #panel .btn.stop, .btn.go, .btn.stop, #rules .btn, .q-card .btn { font-size: 16px; } /* 가이드: 팝업 버튼 글씨 16 */
 #panel .t-h { font-size: 24px; } /* 가이드 number-big 24 */
 #rules #rulesT, #rules .q-card h3, .q-card h3 { font-size: 20px; } /* 가이드: 팝업 제목 20 */
-/* 토핑 단계: 높이 없이 질문은 왼쪽, -500은 오른쪽 끝 */
+/* 토핑 단계: 높이 없이 질문은 왼쪽, -200은 오른쪽 끝 */
 body.ph-topping #panel .ask-wrap { margin-left: 0; flex: 1; justify-content: space-between; } body.ph-topping #panel .t-c:empty { display: none; }
 /* 버튼 높이 54 · 48 (12/1) */
 .btn:not(.go):not(.stop) { height: 54px; }
@@ -1391,7 +1391,7 @@ $('shopBtn').addEventListener('click', () => { audioInit(); if (S.phase === 'sho
 function openQuit() {
   if (S.paused || $('homeBtn').hidden) return;
   S.paused = true; grindSound(false);
-  $('quitP').textContent = S.wins > 0 ? `지금까지 손님 ${S.wins}명, ${won(S.money)}은 그대로 받고 끝나.` : '아직 성공한 손님이 없어. 지금 끝내면 기록이 남지 않아.';
+  $('quitP').textContent = S.money > 0 ? `지금까지 손님 ${S.wins}명, ${won(S.money)}은 그대로 받고 끝나.` : '아직 번 돈이 없어. 지금 끝내면 기록이 남지 않아.';
   $('quit').hidden = false; $('quitNo').focus({ focusVisible: false });
 }
 function closeQuit() { S.paused = false; $('quit').hidden = true; if (S.grind?.on) grindSound(true); }
@@ -1421,7 +1421,7 @@ const SPECIALS = {
 };
 const SPECIAL_BONUS = 500;
 const LV_EVERY = 3; // 손님 3명 성공마다 레벨 1 오름
-const PAY = { base: 500, perfect: 200, ask: 500, combo: 100, comboMax: 500, premiumMax: 500, part: .4 }; // 빙수 단가 500 (보너스도 100원 단위로 함께 줄임) // ask: 힌트 값(가진 돈에서 바로 냄), premium: 산 토핑 한 종류당 +, part: 높이만 틀렸을 때 받는 비율
+const PAY = { base: 500, perfect: 200, ask: 200, combo: 100, comboMax: 500, premiumMax: 500, part: .4 }; // 빙수 단가 500 (보너스도 100원 단위로 함께 줄임) // ask: 힌트 값(가진 돈에서 바로 냄), premium: 산 토핑 한 종류당 +, part: 높이만 틀렸을 때 받는 비율
 function makeSpecial(o, R) {
   const type = Object.keys(SPECIALS)[Math.floor(R() * 4)];
   o.special = type;
@@ -1498,11 +1498,12 @@ function finishGrind() {
 }
 function addTopping(k) { const h = S.h * CM; placeTopping(k, rand(.02, Math.min(.62, h * .42))); beep(520 + Math.random() * 180, .07, 'triangle', .09); renderCounts(); }
 function removeTopping() { const p = S.placed.pop(); if (p) { toppingLayer.remove(p.mesh); beep(240, .07); renderCounts(); } }
-// 힌트: 가진 돈(오늘 번 돈 + 모아 둔 돈)에서 바로 500원을 냄. 돈이 모자라면 못 봄
-const wallet = () => prog.coins + S.money;
+// 힌트: 가진 돈에서 바로 200원을 냄. 돈이 모자라면 못 봄
+// 번 돈은 빙수를 팔 때마다 바로 지갑(prog.coins)에 넣음 → 게임 중 새로고침·창 닫기에도 안 사라짐. S.money는 '오늘 번 돈' 표시용
+const wallet = () => prog.coins;
 function askAgain() {
   if (wallet() < PAY.ask) { toast('돈이 모자라서 힌트를 볼 수 없어'); beep(200, .15); return; }
-  const fromToday = Math.min(S.money, PAY.ask); S.money -= fromToday; if (PAY.ask - fromToday > 0) { prog.coins -= PAY.ask - fromToday; saveProg(); }
+  prog.coins -= PAY.ask; saveProg(); S.money -= Math.min(S.money, PAY.ask); // 오늘 번 돈 표시도 그만큼 줄임
   toast(`힌트 −${won(PAY.ask)}`);
   S.asked++; S.reveal = true; beep(400, .08); render(); after(2.2, () => { if (S.phase === 'topping') { S.reveal = false; render(); } }); }
 // 받침 유무로 조사 고르기 (팥이/떡이, 젤리가/딸기가)
@@ -1533,11 +1534,11 @@ function serve() {
   if (ok && g.grade === 'perfect') S.perfects = (S.perfects || 0) + 1;
   if (ok) {
     comboBonus = S.combo >= 2 ? Math.min(PAY.comboMax, (S.combo - 1) * PAY.combo) : 0;
-    bonus = PAY.base + premium + (g.grade === 'perfect' ? PAY.perfect : 0) + comboBonus + (o.special ? SPECIAL_BONUS : 0); S.money += bonus; S.wins++;
+    bonus = PAY.base + premium + (g.grade === 'perfect' ? PAY.perfect : 0) + comboBonus + (o.special ? SPECIAL_BONUS : 0); S.money += bonus; prog.coins += bonus; S.wins++;
     prog.xp += 2;
   } else {
     S.hearts--;
-    if (part) { bonus = Math.max(100, Math.round((PAY.base + premium) * PAY.part / 100) * 100); S.money += bonus; prog.xp += 1; }
+    if (part) { bonus = Math.max(100, Math.round((PAY.base + premium) * PAY.part / 100) * 100); S.money += bonus; prog.coins += bonus; prog.xp += 1; }
   }
   saveProg();
   const lvUp = lvOf(prog.xp) > lvBefore;
@@ -1562,7 +1563,7 @@ function next() {
     S.phase = 'end'; S.h = 0; clearToppings(); S.order = null; customers.forEach(c => c.g.visible = false);
     const best = Number(store.get('yareuhan-best-wins')) || 0;
     S.isBest = S.wins > best; S.best = Math.max(best, S.wins); store.set('yareuhan-best-wins', String(S.best));
-    S.earned = S.money; prog.coins += S.money; saveProg();
+    S.earned = S.money; saveProg(); // 번 돈은 팔 때마다 이미 지갑에 들어감
     render();
   } else nextOrder();
 }
@@ -1774,7 +1775,7 @@ function specialBanner(type) {
 function ticket(hide, ask) {
   const o = S.order;
   const none = !Object.keys(o.tops).length;
-  const chips = none ? '<span class="chip">토핑 없이</span>' : hide ? '' /* 토핑 담을 땐 오른쪽 '토핑이 기억 안 나? [🪙−500]'로 물어봄 */ : Object.entries(o.tops).map(([k, v]) => `<span class="chip">${TOPS[k]} ${v}</span>`).join('');
+  const chips = none ? '<span class="chip">토핑 없이</span>' : hide ? '' /* 토핑 담을 땐 오른쪽 '토핑이 기억 안 나? [🪙−200]'로 물어봄 */ : Object.entries(o.tops).map(([k, v]) => `<span class="chip">${TOPS[k]} ${v}</span>`).join('');
   const tag = o.special ? `<span class="sp-tag">★ ${SPECIALS[o.special].name}</span>` : '';
   return `<div class="ticket">${tag}${S.phase === 'topping' ? '' /* 토핑 단계는 높이 안 보여줌: 토핑에만 집중 */ : `<div class="t-h${S.grind?.verdict ? ' g-' + S.grind.verdict.grade : ''}">${S.grind?.verdict ? S.grind.verdict.made.toFixed(1) : fmtH(o.h)}<small>cm</small></div>`}<div class="t-c">${chips}</div>${ask ? `<div class="ask-wrap"><span class="ask-q">토핑 담기</span><button type="button" class="ask ${wallet() < PAY.ask ? 'poor' : ''}" data-act="ask" aria-label="토핑 힌트, ${PAY.ask}원">${COIN_SVG}힌트 ${PAY.ask.toLocaleString('ko-KR')}원</button></div>` : ''}</div>`;
 }
