@@ -299,7 +299,7 @@ button.bi { cursor: pointer; } button.bi:hover { background: rgba(59, 51, 45, .0
 .marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .mk { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px; border-radius: 16px; border: 1px solid var(--line); background: #fffdf8; cursor: pointer; font: 600 12px/1.2 var(--font-ui); color: var(--ink); text-align: center; }
 .mk svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.mk[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent) inset; }
+.mk[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; } /* 선택선 2 (테두리 1 + 안쪽 1) */
 .clue { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: #fff7d6; border: 1.5px dashed #c9a227; }
 .clue small { font: 600 11px/1 var(--font-ui); color: #8a6d12; letter-spacing: .08em; }
 .clue b { font: 700 21px/1.3 var(--font-note); color: #3b3020; }
@@ -983,6 +983,13 @@ body.gc-open #cv { filter: blur(9px) saturate(.9); transform: scale(1.04); } /* 
 /* 손글씨(개구체): 22 */
 .note .to, .paper .to, .note textarea, .paper textarea, .paper-txt, .clue b { font-size: 22px; }
 .note textarea, .paper textarea, .paper-txt, .card .paper-txt { font-size: 18px; } .note .to, .paper .to { font-size: 18px; } /* 쪽지 본문 18 · To. 18 (쓸 때·열 때 같음) */
+/* 검수: 좁은 폰(SE)에서 깨지던 것 */
+.card, .t-wrap { word-break: keep-all; overflow-wrap: break-word; } /* 단어 중간에서 줄 안 바뀌게 */
+.modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mode { min-width: 0; } .mode .ic.ill svg { max-width: 100%; } /* 누구랑 묻을까 카드가 화면 밖으로 밀리던 것 */
+.mode span { white-space: normal; } /* 혼자·친구랑 묻기 설명은 단어 단위로 두 줄까지 (두 칸 너비는 같게) */
+.marks { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin: 0 -24px; padding: 0 24px; scroll-padding: 0 24px; } .marks::-webkit-scrollbar { display: none; }
+.mk { flex: 0 0 max(calc((100% - 24px) / 4), 74px); scroll-snap-align: start; } /* 표식 칸은 그대로 한 줄, 좁은 폰은 옆으로 넘겨 봄 */
+
 .paper textarea, .paper-txt { word-break: keep-all; overflow-wrap: anywhere; } /* 단어 중간에서 줄 안 바뀌게 (아주 긴 글자는 끊어서) */
 
 /* 버튼 글씨는 전부 SemiBold (11/30) */
@@ -1119,10 +1126,10 @@ details dl { font-size: 12px; }
 .card > .grp { display: grid; gap: 10px; margin: 3px 0; } /* 한 덩어리 안은 10, 덩어리 사이는 24 */
 .grp > .em-f { margin-top: 0; } .grp > .em-h { margin-top: -4px; } .grp > .notice.sub { margin: -4px 4px 0; }
 .pick.plate { padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .58); border: 1px solid rgba(255, 255, 255, .85); } /* 열어볼 날: 맨 위, 고르기 버튼과 같은 판 */
-.pair-who { display: flex; align-items: center; gap: 12px; }
-.pair-who img { width: 44px; height: 44px; border-radius: 50%; background: #fff; flex: none; }
-.pair-who span { display: grid; gap: 2px; }
-.pair-who b { font-size: 15px; }
+.pair-who { display: flex; align-items: flex-start; gap: 12px; }
+.pair-who img { flex: none; width: 44px; height: 44px; margin-top: -2px; border-radius: 50%; background: #fff; } /* 얼굴은 위 제목 두 줄(20×2=40)과 가운데 맞춤 */
+.pair-who span { display: grid; gap: 2px; min-width: 0; }
+.pair-who b { font-size: 15px; line-height: 20px; }
 .pair-who small { font-size: 12px; line-height: 1.5; color: var(--muted); }
 .pair-card dl { grid-template-columns: 1fr auto; padding-top: 12px; border-top: 1px solid var(--line); }
 .rv-h { display: grid; gap: 4px; } .rv-h .muted { font-size: 14px; word-break: keep-all; }
@@ -1159,6 +1166,14 @@ details dl { font-size: 12px; }
 #tut .t-hand { position: absolute; right: 2px; top: -6px; width: 52px; height: 52px; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .3)); animation: dgTap 1s ease-in-out infinite; }
 #tut .t-go { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 600 16px/1 var(--font-ui); white-space: nowrap; cursor: pointer; margin: 12px 0 20px; } /* 접힌 귀퉁이와 안 겹치게 */
 body.tut-on #hint, body.tut-on #coinTip { display: none; }
+
+/* 팝업 안 박스 모서리 12로 통일 (팝업 24의 절반). 버튼·칩은 알약형, 닫기는 원 그대로 */
+.mode, .when, .qk, .mk, .cap, .cap.cap2, .look, .join-card .look, .pick, .pick.plate, .ticket, .code, .field, .agree, .notice:not(.sub), .mailbox, .cal, .clue, .photo-add, .friend-in,
+#gacha .gr-dex, #gacha .gd-c, #gacha .dg-pk, #bunsikMenu .bm-it, .shop-sheet button, #licPop .lic-r { border-radius: 12px; }
+.look img, .join-card .look img { border-radius: 11px; }
+/* 동의 박스: '자세히 보기'는 위 항목 글자 시작선에 맞추고 위 항목에 붙여서 한 묶음으로 */
+.chk { font-size: 13px; }
+.agree details { margin: -4px 0 4px 32px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3883,7 +3898,7 @@ const ymdDot = t => { const d = new Date(t); return `${d.getFullYear()}. ${Strin
 // 짝꿍 카드: 친구 얼굴 + "OO랑 같이 묻을 거야" + 열어볼 날
 function pairCard() {
   const f = cap.friend; if (!f) return '';
-  return `<div class="ticket pair-card"><div class="pair-who">${PORTRAIT[f.look.id] ? `<img src="${PORTRAIT[f.look.id]}" alt="">` : ''}<span><b>${esc(josa(f.name, '이랑', '랑'))} 같이 묻을 거야</b><small>쪽지는 캡슐을 열어보는 그날까지 서로 비밀이야</small></span></div><dl><dt>열어볼 날</dt><dd>${ymdDot(cap.at)}</dd><dt>표식</dt><dd>${markName(cap.mark)}</dd></dl></div>`;
+  return `<div class="ticket pair-card"><div class="pair-who">${PORTRAIT[f.look.id] ? `<img src="${PORTRAIT[f.look.id]}" alt="">` : ''}<span><b>${esc(josa(f.name, '이랑', '랑'))}<br>같이 묻을 거야</b><small>쪽지는 캡슐을 열어보는 그날까지 서로 비밀이야</small></span></div><dl><dt>열어볼 날</dt><dd>${ymdDot(cap.at)}</dd><dt>표식</dt><dd>${markName(cap.mark)}</dd></dl></div>`;
 }
 const marksHTML = () => `<div class="marks" role="group" aria-label="표식">${MARKS.map(m => `<button type="button" class="mk" data-mark="${m.id}" aria-pressed="${cap.mark === m.id}">${markIco(m.id)}<span>${m.name}</span></button>`).join('')}</div>`;
 const markName = id => (MARKS.find(m => m.id === id) || MARKS[0]).name;
@@ -3903,7 +3918,7 @@ function renderSheet() {
       </div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button></div>`;
   } else if (s === 0 && cap.role === 'host' && !cap.pair) {
-    card.innerHTML = `<header><div class="rv-h"><h2 id="sheetT">언제 <em>열어볼까?</em></h2><p class="muted">열어볼 날과 표식을 정하면 암호가 생겨</p></div><button type="button" class="x" data-a="close" aria-label="닫기">✕</button></header>` + `
+    card.innerHTML = `<header><h2 id="sheetT">언제 <em>열어볼까?</em></h2><button type="button" class="x" data-a="close" aria-label="닫기">✕</button></header>` + `
       ${datePick()}
       <div class="grp"><div class="lbl">묻은 자리 표식</div>${marksHTML()}</div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly pink" data-a="mkcode" ${cap.making ? 'disabled' : ''}>${cap.making ? '만드는 중' : '암호 만들기'}</button></div>`;
@@ -3927,7 +3942,7 @@ function renderSheet() {
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly pink" data-a="next">쪽지 쓰러 가기</button></div>`;
   } else if (s === 1) {
     const to = cap.mode === 'friend' ? `To. ${esc(cap.friend?.name || '친구')}` : 'To. 미래의 나', fn = cap.friend?.name || '친구';
-    card.innerHTML = head(cap.mode === 'friend' ? `${esc(fn)}에게 <em>쪽지 쓰기</em>` : '쪽지 <em>쓰기</em>') + `
+    card.innerHTML = head('쪽지 <em>쓰기</em>') + `
       <div class="grp"><div class="paper"><div class="to">${to}</div><textarea id="capNote" maxlength="200" placeholder="지금 하고 싶은 말을 적어 봐">${esc(cap.note)}</textarea><div class="cnt"><span id="noteN">${cap.note.length}</span>/200</div></div>
       ${cap.mode === 'friend' ? `<p class="notice sub">*${esc(josa(fn, '이', '가'))} 쓴 쪽지는 열어볼 날 같이 공개돼</p>` : ''}
       <div class="emos" aria-label="이모티콘 넣기">${EMOS.map(e => `<button type="button" class="emo" data-emo="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>
@@ -3949,15 +3964,15 @@ function renderSheet() {
       ${CAPSULE_API ? `<div class="em-f"><input class="field" id="capEmail" type="email" inputmode="email" autocomplete="email" placeholder="me@example.com" value="${esc(cap.email)}"><button type="button" class="em-send" data-a="sendcode" ${cap.sending ? 'disabled' : ''}>${cap.sending ? '보내는 중' : cap.codeSent && cap.codeSent === cap.email ? '다시 받기' : '번호 받기'}</button></div>
       ${cap.codeSent && cap.codeSent === cap.email ? `<div class="em-f"><input class="field" id="capCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="인증번호 6자리" value="${esc(cap.vcode || '')}"></div><p class="em-h">메일로 보낸 6자리 번호를 넣어 줘 · 10분 안에</p>` : ''}` : ''}</div>
       <div class="agree">
-        <label class="chk"><input type="checkbox" id="ok1" ${cap.ok1 ? 'checked' : ''}><span>[필수] 개인정보 수집·이용에 동의해</span></label>
+        <label class="chk"><input type="checkbox" id="ok1" ${cap.ok1 ? 'checked' : ''}><span>[필수] 개인정보 수집·이용 동의</span></label>
         <details><summary>자세히 보기</summary><dl><dt>항목</dt><dd>이메일 주소, 쪽지, 사진</dd><dt>목적</dt><dd>여는 날 알림 메일(링크만) 보내기, 캡슐 열어 보여주기${cap.mode === 'friend' ? ' (함께 묻은 친구에게도 보여줘)' : ''}</dd><dt>보관</dt><dd>캡슐을 연 날로부터 30일 뒤 모두 삭제, 열지 않으면 여는 날로부터 90일 뒤 삭제</dd><dt>장소</dt><dd>구글 서버(미국)</dd><dt>거부</dt><dd>동의하지 않으면 캡슐을 묻을 수 없어</dd></dl><a class="pp-link" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></details>
-        <label class="chk"><input type="checkbox" id="ok2" ${cap.ok2 ? 'checked' : ''}><span>[필수] 만 14세 이상이야</span></label>
+        <label class="chk"><input type="checkbox" id="ok2" ${cap.ok2 ? 'checked' : ''}><span>[필수] 만 14세 이상</span></label>
       </div>
       <div class="actions"><button type="button" class="jelly plain" data-a="back">이전</button><button type="button" class="jelly post" data-a="bury" id="buryBtn">꼬깃캡슐 묻기</button></div>`;
     syncBury();
   } else if (s === 4) {
     const r = cap.rec, at = new Date(r.openAt);
-    card.innerHTML = `<header><h2 id="sheetT">꼬깃캡슐 묻었어! <em>그날 다시 만나</em></h2><button type="button" class="x" data-a="done" aria-label="닫기">✕</button></header>
+    card.innerHTML = `<header><h2 id="sheetT">꼬깃캡슐을 <em>묻었어!</em></h2><button type="button" class="x" data-a="done" aria-label="닫기">✕</button></header>
       <div class="ticket">
         <div class="postmark" aria-hidden="true"><span>핵교 뒷동산</span><b>${fmtDate(new Date()).slice(2, 10)}</b><span>묻은 날</span></div>
         <div class="big">${dday(r.openAt)}</div>
@@ -4162,7 +4177,8 @@ function openMine() {
   const rank = c => c.opened ? 2 : ready(c) ? 0 : 1;
   $('capsList').innerHTML = mine.length ? [...mine].sort((a, b) => rank(a) - rank(b) || (a.opened ? (b.openedAt || 0) - (a.openedAt || 0) : a.openAt - b.openAt)).map(c => {
     const st = c.opened ? 'done' : ready(c) ? 'ready' : 'wait';
-    const title = st === 'done' ? `${ymd(new Date(c.openedAt || c.openAt))}에 열어봤어` : st === 'ready' ? '지금 열어볼 수 있어!' : `${ymd(new Date(c.openAt))}에 열어봐`;
+    const yy = d => ymd(d).slice(2); // 26.12.16 처럼 짧게 (한 줄에 들어가게)
+    const title = st === 'done' ? `${yy(new Date(c.openedAt || c.openAt))}에 열어봤어` : st === 'ready' ? '지금 열어봐!' : `${yy(new Date(c.openAt))}에 열어봐`;
     const badge = st === 'done' ? '열어봄' : st === 'ready' ? 'OPEN' : dday(c.openAt);
     return `
     <div class="cap cap2 ${st}"${st === 'done' ? ` data-reread="${c.id}" role="button" tabindex="0" aria-label="${title}, 눌러서 다시 보기"` : ''}><div class="th">${markIco(c.mark)}</div>
